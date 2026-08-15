@@ -1,59 +1,116 @@
 # RotaPlus
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.20.
+RotaPlus e uma aplicacao Angular para viagens e hotelaria. O projeto une uma vitrine criativa para clientes, com apresentacao de hoteis e pacotes de viagem, a uma area ERP separada para administradores acompanharem reservas, custos, receitas e setores da operacao.
 
-## Development server
+## Sobre o projeto
 
-To start a local development server, run:
+A proposta e mostrar duas visoes da mesma plataforma:
 
-```bash
-ng serve
+- **Visao do cliente:** uma pagina principal chamativa, com carrossel, imagens grandes, animacoes e cards de experiencias.
+- **Pagina dedicada:** detalhes completos de cada hotel ou viagem, com datas, valores, endereco, restaurante, cardapio, FAQ e simulador de reserva.
+- **Visao ERP:** dashboard administrativo com indicadores financeiros, setores da empresa e CRUD de reservas.
+
+## Funcionalidades
+
+- Pagina inicial com hero visual, navbar flutuante e carrossel de experiencias.
+- Pelo menos 3 apresentacoes de hoteis/viagens.
+- Navegacao para uma pagina dedicada de cada lugar.
+- Simulacao de reserva baseada em datas, quantidade de pessoas e valor da diaria.
+- Bloqueio de reserva quando o periodo escolhido ja esta agendado.
+- Painel de perguntas frequentes em formato accordion.
+- Area ERP com layout proprio e foco em gestao.
+- Dashboard com receita, custos, lucro/prejuizo, ocupacao e dias agendados.
+- Setores administrativos separados:
+  - Alimentos
+  - Funcionarios
+  - Operacao
+  - Manutencao
+  - Marketing
+- CRUD de reservas dentro do ERP:
+  - cadastrar
+  - listar
+  - editar
+  - excluir
+- Redirect configurado para deploy SPA no Netlify.
+
+## Rotas principais
+
+```text
+/                  Pagina principal para clientes
+/lugar/:id          Pagina dedicada de hotel ou viagem
+/erp                Dashboard administrativo
+/erp/:sectorId      Pagina de setor do ERP
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## Tecnologias utilizadas
 
-## Code scaffolding
+- Angular 21
+- TypeScript
+- Angular Router
+- Angular Forms
+- Signals e Computed Signals
+- CSS responsivo
+- Vitest
+- Netlify redirects
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Como rodar localmente
 
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
+Instale as dependencias:
 
 ```bash
-ng build
+npm install
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+Inicie o servidor de desenvolvimento:
 
 ```bash
-ng test
+npm start
 ```
 
-## Running end-to-end tests
+Acesse no navegador:
 
-For end-to-end (e2e) testing, run:
+```text
+http://localhost:4200/
+```
+
+## Build
+
+Para gerar a versao de producao:
 
 ```bash
-ng e2e
+npm run build
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+Os arquivos finais ficam em:
 
-## Additional Resources
+```text
+dist/erp-viagens/browser
+```
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+## Testes
+
+Para executar os testes:
+
+```bash
+npm test
+```
+
+## Deploy no Netlify
+
+O projeto possui o arquivo:
+
+```text
+public/_redirects
+```
+
+Com a regra:
+
+```text
+/* /index.html 200
+```
+
+Isso permite que as rotas do Angular funcionem corretamente apos o deploy.
+
+## Objetivo academico
+
+Este projeto foi desenvolvido como estudo de uma aplicacao completa com experiencia para cliente e area administrativa, explorando componentes visuais, navegacao entre paginas, simulacao de reserva, validacao de disponibilidade e organizacao de dados empresariais em formato ERP.
