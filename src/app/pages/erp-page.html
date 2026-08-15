@@ -1,0 +1,197 @@
+<main class="erp-shell">
+  <aside class="erp-sidebar">
+    <a class="brand" routerLink="/erp">RotaPlus ERP</a>
+    <nav>
+      <a routerLink="/erp" [class.active]="!activeSectorId()">Dashboard</a>
+      @for (sector of sectors; track sector.id) {
+        <a [routerLink]="['/erp', sector.id]" [class.active]="activeSectorId() === sector.id">{{ sector.label }}</a>
+      }
+    </nav>
+    <a class="client-button" routerLink="/">Voltar para cliente</a>
+  </aside>
+
+  <section class="erp-content">
+    <header>
+      <div>
+        <span>Gestao centralizada</span>
+        <h1>{{ activeSector() ? activeSector()?.label : 'Dashboard executivo' }}</h1>
+      </div>
+      <strong>{{ totals().profit | currency: 'BRL' }}</strong>
+    </header>
+
+    <section class="metric-grid">
+      <article>
+        <span>Receita</span>
+        <strong>{{ totals().income | currency: 'BRL' }}</strong>
+      </article>
+      <article>
+        <span>Custos</span>
+        <strong>{{ totals().cost | currency: 'BRL' }}</strong>
+      </article>
+      <article>
+        <span>Ocupacao</span>
+        <strong>{{ totals().occupancyRate / 100 | percent: '1.0-0' }}</strong>
+      </article>
+      <article>
+        <span>Dias agendados</span>
+        <strong>{{ totals().bookedDays }}</strong>
+      </article>
+    </section>
+
+    @if (activeSector(); as sector) {
+      <section class="sector-layout">
+        <div>
+          <span class="eyebrow">{{ sector.description }}</span>
+          <h2>Responsabilidades e valores</h2>
+          <div class="table-card">
+            <div class="table-row table-head">
+              <span>Item</span>
+              <span>Custo</span>
+              <span>Receita</span>
+              <span>Responsavel</span>
+            </div>
+            @for (row of sector.rows; track row.item) {
+              <div class="table-row">
+                <span>{{ row.item }}</span>
+                <strong>{{ row.cost | currency: 'BRL' }}</strong>
+                <strong>{{ row.income | currency: 'BRL' }}</strong>
+                <span>{{ row.owner }}</span>
+              </div>
+            }
+          </div>
+        </div>
+
+        <aside class="sector-summary">
+          <span>Resultado do setor</span>
+          <strong>{{ sector.income - sector.cost | currency: 'BRL' }}</strong>
+          <p>Receita: {{ sector.income | currency: 'BRL' }}</p>
+          <p>Custo: {{ sector.cost | currency: 'BRL' }}</p>
+        </aside>
+      </section>
+    } @else {
+      <section class="dashboard-grid">
+        <article class="wide-panel">
+          <span class="eyebrow">Agenda comercial</span>
+          <h2>Reservas ativas por produto</h2>
+          @for (experience of experiences; track experience.id) {
+            <div class="booking-line">
+              <span>{{ experience.name }}</span>
+              <strong>{{ experience.bookedRanges.length }} periodo(s)</strong>
+            </div>
+          }
+        </article>
+
+        <article class="wide-panel">
+          <span class="eyebrow">Setores</span>
+          <h2>Saude financeira por responsabilidade</h2>
+          @for (sector of sectors; track sector.id) {
+            <a class="sector-link" [routerLink]="['/erp', sector.id]">
+              <span>{{ sector.label }}</span>
+              <strong>{{ sector.income - sector.cost | currency: 'BRL' }}</strong>
+            </a>
+          }
+        </article>
+
+        <article class="crud-panel">
+          <div class="crud-heading">
+            <div>
+              <span class="eyebrow">CRUD</span>
+              <h2>{{ editingId() ? 'Editar reserva' : 'Cadastrar reserva' }}</h2>
+            </div>
+            @if (editingId()) {
+              <button type="button" class="ghost-button" (click)="cancelEdit()">Cancelar</button>
+            }
+          </div>
+
+          <form class="crud-form" (ngSubmit)="saveRecord()">
+            <label>
+              Cliente
+              <input
+                type="text"
+                [ngModel]="form().guest"
+                (ngModelChange)="updateForm('guest', $event)"
+                name="guest"
+                placeholder="Nome do cliente"
+              />
+            </label>
+
+            <label>
+              Produto
+              <select [ngModel]="form().product" (ngModelChange)="updateForm('product', $event)" name="product">
+                @for (experience of experiences; track experience.id) {
+                  <option [value]="experience.name">{{ experience.name }}</option>
+                }
+              </select>
+            </label>
+
+            <label>
+              Entrada
+              <input
+                type="date"
+                [ngModel]="form().checkIn"
+                (ngModelChange)="updateForm('checkIn', $event)"
+                name="checkIn"
+              />
+            </label>
+
+            <label>
+              Saida
+              <input
+                type="date"
+                [ngModel]="form().checkOut"
+                (ngModelChange)="updateForm('checkOut', $event)"
+                name="checkOut"
+              />
+            </label>
+
+            <label>
+              Status
+              <select [ngModel]="form().status" (ngModelChange)="updateForm('status', $event)" name="status">
+                <option value="Pendente">Pendente</option>
+                <option value="Confirmada">Confirmada</option>
+                <option value="Cancelada">Cancelada</option>
+              </select>
+            </label>
+
+            <label>
+              Valor
+              <input
+                type="number"
+                min="0"
+                step="0.01"
+                [ngModel]="form().value"
+                (ngModelChange)="updateForm('value', +$event)"
+                name="value"
+              />
+            </label>
+
+            <button type="submit">{{ editingId() ? 'Salvar alteracoes' : 'Cadastrar' }}</button>
+          </form>
+        </article>
+
+        <article class="crud-panel">
+          <span class="eyebrow">Registros</span>
+          <h2>Reservas cadastradas</h2>
+          <div class="crud-list">
+            @for (record of records(); track record.id) {
+              <div class="crud-row">
+                <div>
+                  <strong>{{ record.guest }}</strong>
+                  <span>{{ record.product }} - {{ record.checkIn }} ate {{ record.checkOut }}</span>
+                </div>
+                <span class="status-pill">{{ record.status }}</span>
+                <strong>{{ record.value | currency: 'BRL' }}</strong>
+                <div class="row-actions">
+                  <button type="button" (click)="editRecord(record)">Editar</button>
+                  <button type="button" class="danger-button" (click)="deleteRecord(record.id)">Excluir</button>
+                </div>
+              </div>
+            } @empty {
+              <p class="empty-records">Nenhuma reserva cadastrada.</p>
+            }
+          </div>
+        </article>
+      </section>
+    }
+  </section>
+</main>

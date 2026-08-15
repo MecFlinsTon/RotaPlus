@@ -1,0 +1,138 @@
+@if (experience(); as place) {
+  <main class="detail-shell">
+    <nav class="detail-nav">
+      <a routerLink="/">RotaPlus</a>
+      <a routerLink="/erp">Area ERP</a>
+    </nav>
+
+    <section class="place-hero">
+      <img [src]="place.heroImage" [alt]="place.name" />
+      <div>
+        <span>{{ place.type }} - {{ place.location }}</span>
+        <h1>{{ place.name }}</h1>
+        <p>{{ place.headline }}</p>
+      </div>
+    </section>
+
+    <section class="detail-grid">
+      <div class="content-flow">
+        <section>
+          <span class="eyebrow">Endereco</span>
+          <h2>{{ place.address }}</h2>
+          <p>{{ place.description }}</p>
+        </section>
+
+        <section class="gallery">
+          @for (image of place.gallery; track image) {
+            <img [src]="image" [alt]="place.name" />
+          }
+        </section>
+
+        <section class="info-cards">
+          <article>
+            <span>Datas disponiveis</span>
+            <strong>{{ place.availableFrom | date: 'dd/MM/yyyy' }} a {{ place.availableTo | date: 'dd/MM/yyyy' }}</strong>
+          </article>
+          <article>
+            <span>Restaurante</span>
+            <strong>{{ place.restaurant.hasRestaurant ? place.restaurant.name : 'Nao possui' }}</strong>
+          </article>
+          <article>
+            <span>Diaria base</span>
+            <strong>{{ place.dailyRate | currency: 'BRL' }}</strong>
+          </article>
+        </section>
+
+        <section>
+          <span class="eyebrow">Destaques</span>
+          <div class="menu-list">
+            @for (highlight of place.highlights; track highlight) {
+              <span>{{ highlight }}</span>
+            }
+          </div>
+        </section>
+
+        <section>
+          <span class="eyebrow">Cardapio</span>
+          <h2>{{ place.restaurant.description }}</h2>
+          <div class="menu-list">
+            @for (item of place.restaurant.menu; track item) {
+              <span>{{ item }}</span>
+            }
+          </div>
+        </section>
+
+        <section>
+          <span class="eyebrow">Perguntas frequentes</span>
+          <div class="faq-list">
+            @for (faq of place.faqs; track faq.question) {
+              <details>
+                <summary>{{ faq.question }}</summary>
+                <p>{{ faq.answer }}</p>
+              </details>
+            }
+          </div>
+        </section>
+      </div>
+
+      <aside class="reservation-panel">
+        <span>Reservar agora</span>
+        <h2>Simule sua estadia</h2>
+
+        <label>
+          Entrada
+          <input
+            type="date"
+            [ngModel]="checkIn()"
+            (ngModelChange)="checkIn.set($event)"
+            name="checkIn"
+            [min]="place.availableFrom"
+            [max]="place.availableTo"
+          />
+        </label>
+
+        <label>
+          Saida
+          <input
+            type="date"
+            [ngModel]="checkOut()"
+            (ngModelChange)="checkOut.set($event)"
+            name="checkOut"
+            [min]="place.availableFrom"
+            [max]="place.availableTo"
+          />
+        </label>
+
+        <label>
+          Pessoas
+          <input
+            type="number"
+            min="1"
+            max="6"
+            [ngModel]="guests()"
+            (ngModelChange)="updateGuests($event)"
+            name="guests"
+          />
+        </label>
+
+        <div class="estimate">
+          <span>{{ nights() }} noite(s)</span>
+          <strong>{{ estimate() | currency: 'BRL' }}</strong>
+        </div>
+
+        @if (reservationMessage(); as message) {
+          <p class="status" [class.ok]="canReserve()">{{ message }}</p>
+        }
+
+        <button type="button" [disabled]="!canReserve()">Reservar</button>
+
+        <div class="blocked-dates">
+          <strong>Datas ja agendadas</strong>
+          @for (range of place.bookedRanges; track range.start) {
+            <span>{{ range.start | date: 'dd/MM' }} ate {{ range.end | date: 'dd/MM' }}</span>
+          }
+        </div>
+      </aside>
+    </section>
+  </main>
+}

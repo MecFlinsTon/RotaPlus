@@ -1,0 +1,268 @@
+.detail-shell {
+  min-height: 100vh;
+  background: #fbfaf7;
+}
+
+.detail-nav {
+  position: absolute;
+  z-index: 3;
+  top: 22px;
+  left: 50%;
+  display: flex;
+  justify-content: space-between;
+  width: min(1120px, calc(100% - 32px));
+  color: #ffffff;
+  transform: translateX(-50%);
+}
+
+.detail-nav a {
+  border-radius: 999px;
+  background: rgb(14 22 32 / 50%);
+  backdrop-filter: blur(14px);
+  padding: 12px 16px;
+  font-weight: 900;
+}
+
+.place-hero {
+  position: relative;
+  display: grid;
+  min-height: 72vh;
+  align-items: end;
+  color: #ffffff;
+  overflow: hidden;
+  padding: 120px max(24px, calc((100vw - 1180px) / 2)) 50px;
+}
+
+.place-hero img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.place-hero::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, rgb(7 12 18 / 88%) 0%, rgb(7 12 18 / 22%) 72%);
+  content: '';
+}
+
+.place-hero div {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 12px;
+  max-width: 850px;
+}
+
+.place-hero span,
+.eyebrow,
+.reservation-panel > span,
+.info-cards span {
+  color: #d78c43;
+  font-size: 0.78rem;
+  font-weight: 950;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.place-hero h1 {
+  font-size: clamp(3rem, 7vw, 7rem);
+}
+
+.place-hero p {
+  max-width: 720px;
+  color: rgb(255 255 255 / 86%);
+  font-size: 1.16rem;
+  line-height: 1.6;
+}
+
+.detail-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(330px, 390px);
+  gap: 34px;
+  width: min(1180px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 52px 0 78px;
+}
+
+.content-flow {
+  display: grid;
+  gap: 34px;
+}
+
+.content-flow section {
+  display: grid;
+  gap: 14px;
+}
+
+.content-flow h2 {
+  font-size: clamp(1.8rem, 3vw, 3rem);
+}
+
+.content-flow p {
+  color: #5a6470;
+  line-height: 1.75;
+}
+
+.gallery {
+  grid-template-columns: 1.2fr 0.8fr 0.8fr;
+}
+
+.gallery img {
+  width: 100%;
+  height: 260px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.gallery img:first-child {
+  height: 340px;
+}
+
+.info-cards {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.info-cards article,
+.reservation-panel,
+.faq-list details {
+  border: 1px solid #e7ded2;
+  border-radius: 8px;
+  background: #ffffff;
+  box-shadow: 0 18px 50px rgb(38 31 24 / 8%);
+}
+
+.info-cards article {
+  display: grid;
+  gap: 8px;
+  padding: 18px;
+}
+
+.info-cards strong {
+  color: #172033;
+}
+
+.menu-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.menu-list span {
+  border: 1px solid #ead7ba;
+  border-radius: 999px;
+  background: #fff7eb;
+  color: #70522b;
+  padding: 10px 12px;
+  font-weight: 800;
+}
+
+.faq-list {
+  display: grid;
+  gap: 10px;
+}
+
+.faq-list details {
+  padding: 16px;
+}
+
+.faq-list summary {
+  cursor: pointer;
+  font-weight: 900;
+}
+
+.faq-list p {
+  margin-top: 10px;
+}
+
+.reservation-panel {
+  position: sticky;
+  top: 24px;
+  display: grid;
+  gap: 16px;
+  align-self: start;
+  padding: 22px;
+}
+
+.reservation-panel h2 {
+  font-size: 1.8rem;
+}
+
+.reservation-panel label {
+  display: grid;
+  gap: 8px;
+  color: #59616c;
+  font-size: 0.86rem;
+  font-weight: 900;
+}
+
+.reservation-panel input {
+  width: 100%;
+  border: 1px solid #d8cec0;
+  border-radius: 8px;
+  background: #fbfaf7;
+  padding: 12px;
+}
+
+.estimate {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  border-top: 1px solid #ece4d9;
+  border-bottom: 1px solid #ece4d9;
+  padding: 16px 0;
+}
+
+.estimate strong {
+  color: #0b6b56;
+  font-size: 1.4rem;
+}
+
+.status {
+  border-radius: 8px;
+  background: #fff1f0;
+  color: #9f2720;
+  padding: 12px;
+  font-weight: 850;
+}
+
+.status.ok {
+  background: #eaf8ef;
+  color: #0d714b;
+}
+
+.reservation-panel button {
+  border: 0;
+  border-radius: 8px;
+  background: #172033;
+  color: #ffffff;
+  cursor: pointer;
+  padding: 14px 16px;
+  font-weight: 950;
+}
+
+.reservation-panel button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.blocked-dates {
+  display: grid;
+  gap: 8px;
+  color: #5a6470;
+  font-size: 0.92rem;
+}
+
+@media (max-width: 880px) {
+  .detail-grid,
+  .gallery,
+  .info-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .reservation-panel {
+    position: static;
+  }
+}

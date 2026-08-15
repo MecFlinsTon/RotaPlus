@@ -1,0 +1,69 @@
+<main class="client-shell">
+  <nav class="floating-nav" aria-label="Navegacao principal">
+    <a class="brand" routerLink="/">RotaPlus</a>
+    <div>
+      <a href="#experiencias">Experiencias</a>
+      <a href="#servicos">Servicos</a>
+      <a class="erp-link" routerLink="/erp">ERP</a>
+    </div>
+  </nav>
+
+  <section class="hero-stage" [style.background-image]="'url(' + activeExperience().heroImage + ')'">
+    <div class="hero-content">
+      <span>{{ activeExperience().type }} em destaque</span>
+      <h1>{{ activeExperience().name }}</h1>
+      <p>{{ activeExperience().headline }}</p>
+      <div class="hero-actions">
+        <a [routerLink]="['/lugar', activeExperience().id]">Conhecer lugar</a>
+        <button type="button" (click)="nextSlide()">Trocar destaque</button>
+      </div>
+    </div>
+
+    <div class="carousel-strip" aria-label="Carrossel de experiencias">
+      @for (experience of experiences; track experience.id; let index = $index) {
+        <button
+          type="button"
+          [class.active]="index === activeIndex()"
+          (click)="selectSlide(index)"
+          [style.background-image]="'url(' + experience.heroImage + ')'"
+        >
+          <span>{{ experience.location }}</span>
+          <strong>{{ experience.name }}</strong>
+        </button>
+      }
+    </div>
+  </section>
+
+  <section class="intro-band" id="servicos">
+    <div>
+      <span>Viagem ou hotel</span>
+      <h2>Uma vitrine emocional para o cliente, conectada a uma operacao real.</h2>
+    </div>
+    <p>
+      Apresentamos destinos com imagens imersivas, detalhes objetivos e simulacao de reserva. Do outro lado,
+      o ERP acompanha custos, receitas, ocupacao e setores administrativos.
+    </p>
+  </section>
+
+  <section class="experience-section" id="experiencias">
+    <div class="section-heading">
+      <span>Escolha sua proxima parada</span>
+      <h2>Apresentacoes disponiveis</h2>
+    </div>
+
+    <div class="tilted-grid">
+      @for (experience of experiences; track experience.id; let index = $index) {
+        <article [class.reverse-tilt]="index === 1">
+          <img [src]="experience.heroImage" [alt]="experience.name" />
+          <div>
+            <span>{{ experience.type }} - {{ experience.location }}</span>
+            <h3>{{ experience.name }}</h3>
+            <p>{{ experience.description }}</p>
+            <strong>A partir de {{ experience.dailyRate | currency: 'BRL' }} / diaria</strong>
+            <a [routerLink]="['/lugar', experience.id]">Ver detalhes</a>
+          </div>
+        </article>
+      }
+    </div>
+  </section>
+</main>
